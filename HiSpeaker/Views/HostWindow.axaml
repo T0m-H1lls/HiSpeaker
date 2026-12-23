@@ -20,6 +20,7 @@
                 <Button Content="OK" Foreground="Azure" Background="#1924b1" Command="{Binding}"/>
                 <Button Content="Назад"  Foreground="Azure" Background="#9C001C" Command="{Binding}"/>
             </StackPanel>
+            
         </Grid>
     </Grid>
 </Window>
