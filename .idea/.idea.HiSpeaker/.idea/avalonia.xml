@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="HiSpeaker/App.axaml" value="HiSpeaker/HiSpeaker.csproj" />
+        <entry key="HiSpeaker/Assets/SVG/SvgImg.axaml" value="HiSpeaker/HiSpeaker.csproj" />
+        <entry key="HiSpeaker/Views/ClientWindow.axaml" value="HiSpeaker/HiSpeaker.csproj" />
+        <entry key="HiSpeaker/Views/FriendsView.axaml" value="HiSpeaker/HiSpeaker.csproj" />
+        <entry key="HiSpeaker/Views/HostWindow.axaml" value="HiSpeaker/HiSpeaker.csproj" />
+        <entry key="HiSpeaker/Views/MainView.axaml" value="HiSpeaker/HiSpeaker.csproj" />
+        <entry key="HiSpeaker/Views/MainWindow.axaml" value="HiSpeaker/HiSpeaker.csproj" />
+        <entry key="HiSpeaker/Views/RegistrationWindow.axaml" value="HiSpeaker/HiSpeaker.csproj" />
+        <entry key="HiSpeaker/Views/SettingsView.axaml" value="HiSpeaker/HiSpeaker.csproj" />
+        <entry key="HiSpeaker/Views/SettingsWindow.axaml" value="HiSpeaker/HiSpeaker.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

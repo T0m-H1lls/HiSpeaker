@@ -1,0 +1,38 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:HiSpeaker.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="HiSpeaker.Views.RegistrationWindow"
+        x:DataType="viewModels:RegistrationWindowViewModel"
+        Title="RegistrationWindow">
+        
+        <Border Margin="0,0,0,0"  BorderThickness="2" BorderBrush="#2D0571" Background="#4A11AE">
+        <Grid VerticalAlignment="Center" RowDefinitions="Auto Auto Auto Auto" Background="#4A11AE">
+                <StackPanel Spacing="10" HorizontalAlignment="Center">
+                        <TextBlock Text="РЕГИСТРАЦИЯ" FontSize="20" Foreground="AliceBlue" HorizontalAlignment="Center"/>
+                        <TextBox Width="300" Watermark="Никнейм"/>
+                        <TextBox Width="300" Watermark="Введите пароль"/>
+                </StackPanel>          
+        
+                <Grid Grid.Row="2" ColumnDefinitions="Auto" HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="5" Margin="0,12,0,0" >
+                                <Button Content="ЗАРЕГИСТРИРОВАТЬСЯ" Foreground="Azure" Background="#B60094" Command="{Binding}"/>
+                                <Button Content="НАЗАД"  Foreground="#FFFFFF" Background="#B60094" Command="{Binding}"/>
+                                
+                        </StackPanel>
+                        
+                </Grid>
+                <Grid Grid.Row="3">
+                        <StackPanel HorizontalAlignment="Center">
+                                <Label Content ="Есть аккаунт?" Foreground="AliceBlue" HorizontalAlignment="Center"/>
+                                <HyperlinkButton Content="Авторизация" Command="{Binding }" Foreground="#4671D5"/>
+                        </StackPanel>
+                </Grid>
+                       
+                        
+                
+        </Grid>
+    </Border>
+</Window>

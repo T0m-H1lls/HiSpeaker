@@ -1,0 +1,229 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewModels="clr-namespace:HiSpeaker.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="viewModels:FriendsViewModel"
+             x:Class="HiSpeaker.Views.FriendsView">
+    <UserControl.Styles>
+       
+                        
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+            <Setter Property="BorderBrush" Value="Gold"/>
+            <Setter Property="Background" Value="{TemplateBinding Background}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>    
+                        
+    </UserControl.Styles>
+    <TabControl Padding="0">
+        <!-- шобы не сдвигались при уменьшении масштаба экрана -->
+        <TabControl.Template>
+            <ControlTemplate TargetType="TabControl">
+                <DockPanel>
+                    <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto, *, Auto">
+                    
+                        <Button Grid.Column="0"
+                                Content="←"
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center" 
+                                Command="{Binding GoBackCommand}"/>
+                        
+                        <ItemsPresenter Grid.Column="1"
+                                        ItemsPanel="{TemplateBinding ItemsPanel}"
+                                        HorizontalAlignment="Center" />
+
+                        <Panel Grid.Column="2" Width="70" />
+                    </Grid>
+                    
+                    <ContentPresenter Margin="{TemplateBinding Padding}"
+                                      Content="{TemplateBinding SelectedContent}"
+                                      ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
+                </DockPanel>
+            </ControlTemplate>
+        </TabControl.Template>
+
+        <TabControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal"/>
+            </ItemsPanelTemplate>
+        </TabControl.ItemsPanel>
+        <!-- тут заканчивается -->
+
+        <!--тут начинаются друзья-->
+        <TabItem Header="Друзья">
+            <Grid RowDefinitions="Auto *">
+                <Grid Background="#2B2D31"  ColumnDefinitions="*">
+                    <Border >
+                        <TextBox Background="DarkSeaGreen" Foreground="Black" Margin="0,10,0,0" HorizontalContentAlignment="Center" Watermark="Поиск" Width="200" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+                </Grid>
+                <Grid Grid.Row="1" Background="#2B2D31" ColumnDefinitions="Auto *">
+                    <ListBox Background="Transparent"
+                             BorderThickness="0" Foreground="White" ItemsSource="{Binding UsersList}" >
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#181A20"
+                                        BorderBrush="#2A2E39"
+                                        BorderThickness="1"
+                                        CornerRadius="10"
+                                        Padding="20"
+                                        ClipToBounds="True">
+                                    <Grid ColumnDefinitions="* Auto">
+                                        <StackPanel  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Username}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                            
+                                            <Button Background="Black" Margin="10,0,0,0">
+                                                <PathIcon Foreground="AliceBlue" Data="{StaticResource ChatUser}"/>
+                                            </Button> 
+                                            
+                                            <Button Background="#00C896" Margin="10,0,0,0">
+                                                <PathIcon Data="{StaticResource CallUser}"/>
+                                            </Button>
+                                            
+                                            <Button Background="#F85149" Margin="10,0,0,0">
+                                                <PathIcon Foreground="#FFFFFF" Data="{StaticResource BlockUser}"/>
+                                            </Button>
+                                            
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+               
+            </Grid>
+        </TabItem>
+        <!-- тут заканчиваются друзья -->
+        
+        <!--тут начинается добавить -->
+        <TabItem Header="Добавить">
+             <Grid RowDefinitions="Auto *">
+                <Grid Background="#2B2D31"  ColumnDefinitions="*">
+                    <TextBox Margin="0,10,0,0" HorizontalContentAlignment="Center" Watermark="Поиск" Width="200" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Grid>
+                <Grid Grid.Row="1" Background="#2B2D31" ColumnDefinitions="Auto *">
+                    <ListBox Background="Transparent"
+                             BorderThickness="0" Foreground="White" ItemsSource="{Binding UsersList}" >
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#181A20"
+                                        BorderBrush="#2A2E39"
+                                        BorderThickness="1"
+                                        CornerRadius="10"
+                                        Padding="20"
+                                        ClipToBounds="True">
+                                    <Grid ColumnDefinitions="* Auto">
+                                        <StackPanel  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Username}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                            
+                                            <Button Background="#00C896" Margin="10,0,0,0">
+                                                <PathIcon Foreground="AliceBlue" Data="{StaticResource AddFriend}"/>
+                                            </Button> 
+                                            
+                                            <Button Background="Black" Margin="10,0,0,0">
+                                                <PathIcon Foreground="AliceBlue" Data="{StaticResource ChatUser}"/>
+                                            </Button>
+                                            
+                                            <Button Background="#F85149" Margin="10,0,0,0">
+                                                <PathIcon Foreground="#FFFFFF" Data="{StaticResource BlockUser}"/>
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Grid>
+            
+        </TabItem>
+        
+        <!-- тут заканчиваются добавить -->
+        
+        <!--тут начинается заявки-->
+        <TabItem Header="Заявки">
+            <Grid RowDefinitions="Auto *">
+                <Grid Background="#2B2D31"  ColumnDefinitions="*">
+                    <TextBox Margin="0,10,0,0" HorizontalContentAlignment="Center" Watermark="Поиск" Width="200" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Grid>
+                <Grid Grid.Row="1" Background="#2B2D31" ColumnDefinitions="Auto *">
+                    <ListBox Background="Transparent"
+                             BorderThickness="0" Foreground="White" ItemsSource="{Binding UsersList}" >
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#181A20"
+                                        BorderBrush="#2A2E39"
+                                        BorderThickness="1"
+                                        CornerRadius="10"
+                                        Padding="20"
+                                        ClipToBounds="True">
+                                    <Grid ColumnDefinitions="* Auto">
+                                        <StackPanel  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Username}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                            
+                                            <Button Background="#00C896" Margin="10,0,0,0">
+                                                <PathIcon Foreground="AliceBlue" Data="{StaticResource TakeApplication}"/>
+                                            </Button> 
+                                            
+                                            <Button Background="#F85149" Margin="10,0,0,0">
+                                                <PathIcon Foreground="#FFFFFF" Data="{StaticResource RejectApplication}"/>
+                                            </Button> 
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Grid>
+        </TabItem>
+        <!-- тут заканчиваются заявки -->
+        
+        <!-- тут начинается заблокировать -->
+        <TabItem Header="Заблокированные">
+            <Grid RowDefinitions="Auto *">
+                <Grid Background="#2B2D31"  ColumnDefinitions="*">
+                    <TextBox Margin="0,10,0,0" HorizontalContentAlignment="Center" Watermark="Поиск" Width="200" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Grid>
+                <Grid Grid.Row="1" Background="#2B2D31" ColumnDefinitions="Auto *">
+                    <ListBox Background="Transparent"
+                             BorderThickness="0" Foreground="White" ItemsSource="{Binding UsersList}" >
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#181A20"
+                                        BorderBrush="#2A2E39"
+                                        BorderThickness="1"
+                                        CornerRadius="10"
+                                        Padding="20"
+                                        ClipToBounds="True">
+                                    <Grid ColumnDefinitions="* Auto">
+                                        <StackPanel  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Username}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                            <Button Background="#00C896" Margin="10,0,0,0">
+                                                <PathIcon Foreground="AliceBlue" Data="{StaticResource UnBLockUser}"/>
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Grid>
+        </TabItem>
+        <!-- тут заканчиваются заблокированные -->
+        
+    </TabControl>
+   
+</UserControl>
