@@ -1,0 +1,6 @@
+@WebApiHiSpeak_HostAddress = http://localhost:5210
+
+GET {{WebApiHiSpeak_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
