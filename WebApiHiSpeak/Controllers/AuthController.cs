@@ -1,4 +1,3 @@
-using BCryptNet;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using WebApiHiSpeak.Context;
@@ -15,9 +14,7 @@ namespace WebApiHiSpeak.Controllers
 
         public string PasswordHash(string password)
         {
-            
-            return BCrypt.HashPassword(password);
-            
+            return BCrypt.Net.BCrypt.HashPassword(password);
         }
         
         public AuthController(MyDbContext context)
